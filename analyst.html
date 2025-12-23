@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Food Checker Result</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                        "surface-dark": "#162e1e", 
+                        "caution": "#fbbf24", // Amber-400 equivalent for caution
+                        "danger": "#ef4444", // Red-500
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for the carousel */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased overflow-x-hidden selection:bg-primary selection:text-black">
+<div class="relative flex min-h-screen w-full flex-col max-w-md mx-auto shadow-2xl overflow-hidden bg-background-light dark:bg-background-dark">
+<!-- Top App Bar -->
+<div class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-20 backdrop-blur-md bg-opacity-90 dark:bg-opacity-90 border-b border-gray-200 dark:border-white/5">
+<button class="text-slate-900 dark:text-white flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span>
+</button>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Food Analysis</h2>
+<div class="flex w-10 items-center justify-end">
+<button class="flex size-10 cursor-pointer items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[24px]">favorite</span>
+</button>
+</div>
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto pb-24">
+<!-- Header Image & Title -->
+<div class="@container">
+<div class="@[480px]:px-4 @[480px]:py-3">
+<div class="relative bg-cover bg-center flex flex-col justify-end overflow-hidden bg-gray-200 dark:bg-[#112217] @[480px]:rounded-xl min-h-[260px]" data-alt="Close up of Basil Pork with Fried Egg dish on a dark plate" style='background-image: linear-gradient(0deg, rgba(16, 34, 22, 0.9) 0%, rgba(16, 34, 22, 0.4) 40%, rgba(0, 0, 0, 0) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCudNyqkK3HFEx_uo5X3Gcq0xO4IP6pdezMqhktNcV-S2nNaUCXXLgPRJsraDcp0HfI0yUmrjqAawea2WhVC1-FGsLwzwZcmtY6wTTfFhol0m61XCX1le54VFJK-F8PKp3_0ReVlHJc3X7WMTmrNKvqEIHIbXNIPfLio3sno3ew-elH5pAjUAEhrELXlTwy8c-ltOTDwEqgu-62Gct1cLHu4DsRoFSI8sBoviBAuzlZRJo18KDjOuBHy92rHslNGqiBSy3axpHgfH2w");'>
+<div class="flex flex-col p-5 pb-6">
+<span class="inline-flex w-fit items-center gap-1 rounded-full bg-black/40 px-2 py-1 text-xs font-medium text-white backdrop-blur-md mb-2 border border-white/10">
+<span class="material-symbols-outlined text-[14px]">restaurant</span>
+                                Thai Cuisine
+                            </span>
+<h1 class="text-white tracking-tight text-[28px] font-bold leading-tight shadow-sm">Basil Pork with Fried Egg</h1>
+</div>
+</div>
+</div>
+</div>
+<!-- Status & Recommendation -->
+<div class="flex flex-col px-5 py-6 gap-6">
+<!-- Status Badge (Caution) -->
+<div class="flex items-start gap-4 p-5 rounded-2xl bg-caution/10 border border-caution/20">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-caution text-black shadow-lg shadow-caution/20">
+<span class="material-symbols-outlined text-[28px] font-bold">warning</span>
+</div>
+<div class="flex flex-col gap-1">
+<h2 class="text-caution text-xl font-bold leading-tight">Eat with Caution</h2>
+<p class="text-slate-600 dark:text-gray-300 text-sm font-normal leading-relaxed">
+                            This dish contains <span class="text-slate-900 dark:text-white font-semibold">high sodium</span> from seasoning sauces.
+                        </p>
+</div>
+</div>
+<!-- Doctor/App Recommendation -->
+<div class="flex flex-col gap-2">
+<h3 class="text-slate-900 dark:text-white text-base font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">tips_and_updates</span>
+                        Smart Recommendation
+                    </h3>
+<p class="text-slate-600 dark:text-gray-400 text-sm leading-relaxed">
+                        To make it kidney-friendly, order <span class="text-primary font-medium">"less salty"</span> and <span class="text-danger font-medium">skip the fried egg</span> to reduce phosphorus and sodium levels.
+                    </p>
+</div>
+<!-- Nutrition Grid -->
+<div class="grid grid-cols-3 gap-3">
+<!-- Sodium Card (High) -->
+<div class="flex flex-col justify-between gap-2 rounded-xl border border-gray-200 dark:border-surface-dark bg-white dark:bg-surface-dark p-3 shadow-sm">
+<div class="flex items-center justify-between">
+<div class="text-slate-400 dark:text-gray-400" title="Sodium">
+<span class="material-symbols-outlined text-[20px]">grain</span>
+</div>
+<span class="size-2 rounded-full bg-danger"></span>
+</div>
+<div class="flex flex-col">
+<h2 class="text-slate-900 dark:text-white text-sm font-bold">Sodium</h2>
+<p class="text-danger text-xs font-semibold">850mg</p>
+<p class="text-slate-400 dark:text-gray-500 text-[10px] mt-0.5">High</p>
+</div>
+</div>
+<!-- Potassium Card (Medium) -->
+<div class="flex flex-col justify-between gap-2 rounded-xl border border-gray-200 dark:border-surface-dark bg-white dark:bg-surface-dark p-3 shadow-sm">
+<div class="flex items-center justify-between">
+<div class="text-slate-400 dark:text-gray-400" title="Potassium">
+<span class="material-symbols-outlined text-[20px]">nutrition</span>
+</div>
+<span class="size-2 rounded-full bg-caution"></span>
+</div>
+<div class="flex flex-col">
+<h2 class="text-slate-900 dark:text-white text-sm font-bold">Potassium</h2>
+<p class="text-caution text-xs font-semibold">300mg</p>
+<p class="text-slate-400 dark:text-gray-500 text-[10px] mt-0.5">Medium</p>
+</div>
+</div>
+<!-- Phosphorus Card (Low/Safe) -->
+<div class="flex flex-col justify-between gap-2 rounded-xl border border-gray-200 dark:border-surface-dark bg-white dark:bg-surface-dark p-3 shadow-sm">
+<div class="flex items-center justify-between">
+<div class="text-slate-400 dark:text-gray-400" title="Phosphorus">
+<span class="material-symbols-outlined text-[20px]">water_drop</span>
+</div>
+<span class="size-2 rounded-full bg-primary"></span>
+</div>
+<div class="flex flex-col">
+<h2 class="text-slate-900 dark:text-white text-sm font-bold">Phosphorus</h2>
+<p class="text-primary text-xs font-semibold">120mg</p>
+<p class="text-slate-400 dark:text-gray-500 text-[10px] mt-0.5">Safe</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Alternatives Section -->
+<div class="flex flex-col pb-6">
+<div class="flex items-center justify-between px-5 pb-3">
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight">Better Alternatives</h2>
+<a class="text-primary text-sm font-semibold hover:underline" href="#">See all</a>
+</div>
+<div class="flex overflow-x-auto no-scrollbar snap-x snap-mandatory px-5 gap-4">
+<!-- Alternative 1 -->
+<div class="flex flex-col gap-3 min-w-[140px] snap-center group cursor-pointer">
+<div class="relative w-full aspect-square rounded-xl overflow-hidden bg-gray-200 dark:bg-surface-dark shadow-sm">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Steamed Fish with Soy Sauce" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAd7xZpKQYnsYij7nbCZiLRJq06k1PsYsGzdBk8nJCQGZw4KYdqlqGzXjik3B3qWzMyB7VslYC0YNWC4Nw_D5_KhCNylrAtCwMzSd-cbIA7T3g9VGrzSRMl3dyN7kSxQpBgf2SGqhROnDFN0lS7wypagVS3DLa63TXryf8kPX8Wthf3mdTZONhx4fZJ5P3crcBfy_7qTBgsSGudEW7ek7dhUAjZd5Eb6rmbz7SU34z7g9nPAls0qbQBZ3_HBJCAnffl0oZpy2ozITZQ");'>
+</div>
+<div class="absolute bottom-2 right-2 rounded-full bg-primary/90 p-1 backdrop-blur-sm">
+<span class="material-symbols-outlined text-black text-[16px] block">check</span>
+</div>
+</div>
+<div>
+<p class="text-slate-900 dark:text-white text-sm font-bold leading-tight truncate">Steamed Fish</p>
+<p class="text-primary text-xs font-medium mt-0.5">Low Sodium</p>
+</div>
+</div>
+<!-- Alternative 2 -->
+<div class="flex flex-col gap-3 min-w-[140px] snap-center group cursor-pointer">
+<div class="relative w-full aspect-square rounded-xl overflow-hidden bg-gray-200 dark:bg-surface-dark shadow-sm">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Clear Soup with Tofu" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDFaOcLdpmWB-BK4L3l1zRXJdWj_05TKAFK4zdMCqiojk5PIGkyItpFmDzsUHP9sFvtoOGHo0_TSr-NpGSFjr0CHGlX8mKMsuvXSzONgiMMwicQkwPxB5EOoFvLtLJF5LQZUbl4o-WmcmzUE4XY-LEjH-qPr1nhND2pijKZw3W4xSaeSBUTvlrxbR8aH9rMRZbpuI9-M7VDVd9YC2OyTIUo0ocjYH4ZL69z5ZWwARyNxAQj-k5z85g21a3ounKIiKhVC_Hp6d-6jjDI");'>
+</div>
+<div class="absolute bottom-2 right-2 rounded-full bg-primary/90 p-1 backdrop-blur-sm">
+<span class="material-symbols-outlined text-black text-[16px] block">check</span>
+</div>
+</div>
+<div>
+<p class="text-slate-900 dark:text-white text-sm font-bold leading-tight truncate">Tofu Soup</p>
+<p class="text-primary text-xs font-medium mt-0.5">Renal Safe</p>
+</div>
+</div>
+<!-- Alternative 3 -->
+<div class="flex flex-col gap-3 min-w-[140px] snap-center group cursor-pointer">
+<div class="relative w-full aspect-square rounded-xl overflow-hidden bg-gray-200 dark:bg-surface-dark shadow-sm">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Grilled Chicken Breast" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAAGRxBjCIcio3KwZp_7TH-SZtE4dM26yUz6RfqLNVfUuedPlx9NyOW-FpXzBjB0qKvpfb8PMkNVXU_9_xp8D3NPrEZIX5JDxSVfVEZbd7dpLQ9spHJAF_9B6CIfw6ENjGSiBJbO0VHriq_Pj3Nx_sXLzIlv-jQTCflKawTsstLaeYr2Cp_qL2FxPhxP3z1fOchF3Fvk4TADdAet73jaVSGgdd7_yuV01-pOVGlRaHORijwXOkWrg-JUjrw1T7kY8kV-o1V-JcCCX6w");'>
+</div>
+<div class="absolute bottom-2 right-2 rounded-full bg-primary/90 p-1 backdrop-blur-sm">
+<span class="material-symbols-outlined text-black text-[16px] block">check</span>
+</div>
+</div>
+<div>
+<p class="text-slate-900 dark:text-white text-sm font-bold leading-tight truncate">Grilled Chicken</p>
+<p class="text-primary text-xs font-medium mt-0.5">High Protein</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Footer CTA -->
+<div class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-30 p-4 pt-6 bg-gradient-to-t from-background-light via-background-light to-transparent dark:from-background-dark dark:via-background-dark dark:to-transparent">
+<a href="lunch.html" class="flex w-full items-center justify-center gap-3 rounded-xl bg-primary px-6 py-4 shadow-lg shadow-primary/25 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-black">edit_calendar</span>
+<span class="text-black text-base font-bold tracking-wide">Log this Meal</span>
+</a>
+</div>
+</div>
+</body></html>

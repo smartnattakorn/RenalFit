@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Food Search Results</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                        "card-dark": "#1c3a26", // Slightly lighter green for cards in dark mode
+                        "card-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+	.mobile-fixed {
+  width: 390px;   /* iPhone 12/13/14 typical width */
+  height: 844px;  /* iPhone 12/13/14 typical height */
+  margin: auto;
+  border: 1px solid #ccc; /* optional: show frame */
+  border-radius: 1rem;    /* optional: rounded corners */
+  overflow: auto;
+  position: relative;
+}
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased text-gray-900 dark:text-white transition-colors duration-200 font-display h-screen w-full flex items-center justify-center overflow-hidden">
+<div class="mobile-fixed overflow-y-auto overflow-x-hidden">
+<div class="w-full flex-col overflow-x-hidden max-w-md mx-auto shadow-2xl">
+<!-- Top App Bar -->
+<div class="sticky top-0 z-50 bg-background-light dark:bg-background-dark/95 backdrop-blur-md border-b border-gray-200 dark:border-white/5">
+<div class="flex items-center p-4 pb-2 justify-between">
+<button class="text-gray-900 dark:text-white flex size-12 shrink-0 items-center justify-start hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<h2 class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Search Food</h2>
+<div class="flex w-12 items-center justify-end">
+<button class="text-primary text-base font-bold leading-normal tracking-[0.015em] shrink-0 hover:text-primary/80">Cancel</button>
+</div>
+</div>
+<!-- Search Bar -->
+<div class="px-4 py-3">
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full shadow-sm">
+<!-- Search Icon -->
+<div class="text-gray-500 dark:text-primary flex border-none bg-white dark:bg-card-dark items-center justify-center pl-4 rounded-l-xl border-r-0">
+<span class="material-symbols-outlined text-[24px]">search</span>
+</div>
+<!-- Input -->
+<input autofocus="" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden text-gray-900 dark:text-white focus:outline-0 focus:ring-0 border-none bg-white dark:bg-card-dark focus:border-none h-full placeholder:text-gray-400 dark:placeholder:text-gray-500 px-4 rounded-r-none border-r-0 pr-2 rounded-l-none border-l-0 pl-2 text-base font-medium leading-normal" placeholder="Search for food..." value="Pad Kra Pao"/>
+<!-- Clear Button -->
+<div class="flex items-center justify-center rounded-r-xl border-l-0 border-none bg-white dark:bg-card-dark pr-2">
+<button class="flex cursor-pointer items-center justify-center rounded-full p-1 hover:bg-gray-100 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-400 text-[20px]">cancel</span>
+</button>
+</div>
+</div>
+</label>
+</div>
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 pb-24">
+<!-- Section Header -->
+<h3 class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-6">Best Matches</h3>
+<!-- List Item 1: Standard -->
+<div class="group flex items-center gap-4 px-4 py-3 justify-between hover:bg-gray-100 dark:hover:bg-white/5 cursor-pointer transition-colors border-b border-gray-100 dark:border-white/5">
+<div class="flex items-center gap-4 overflow-hidden">
+<div class="text-gray-600 dark:text-white flex items-center justify-center rounded-xl bg-gray-200 dark:bg-card-dark shrink-0 size-14 shadow-sm relative overflow-hidden">
+<span class="material-symbols-outlined text-[24px] z-10">restaurant</span>
+<!-- Subtle pattern background for image placeholder -->
+<div class="absolute inset-0 opacity-10 bg-gradient-to-br from-primary to-transparent" data-alt="Abstract food pattern"></div>
+</div>
+<div class="flex flex-col justify-center overflow-hidden">
+<p class="text-gray-900 dark:text-white text-base font-semibold leading-normal truncate">Pad Kra Pao Chicken</p>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="flex size-2 rounded-full bg-primary shrink-0"></span>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-medium leading-normal truncate">Kidney Friendly • 450 kcal</p>
+</div>
+</div>
+</div>
+<div class="shrink-0">
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-500 text-[24px]">chevron_right</span>
+</div>
+</div>
+<!-- List Item 2: With Egg -->
+<div class="group flex items-center gap-4 px-4 py-3 justify-between hover:bg-gray-100 dark:hover:bg-white/5 cursor-pointer transition-colors border-b border-gray-100 dark:border-white/5">
+<div class="flex items-center gap-4 overflow-hidden">
+<div class="text-gray-600 dark:text-white flex items-center justify-center rounded-xl bg-gray-200 dark:bg-card-dark shrink-0 size-14 shadow-sm relative overflow-hidden">
+<span class="material-symbols-outlined text-[24px] z-10">egg_alt</span>
+<div class="absolute inset-0 opacity-10 bg-gradient-to-br from-yellow-400 to-transparent" data-alt="Abstract egg pattern"></div>
+</div>
+<div class="flex flex-col justify-center overflow-hidden">
+<a href="analyst.html"class="text-gray-900 dark:text-white text-base font-semibold leading-normal truncate">Pad Kra Pao (With Fried Egg)</a>
+<div class="flex items-center gap-2 mt-0.5">
+<span href="analyst.html"class="flex size-2 rounded-full bg-yellow-400 shrink-0"></span>
+<a href="analyst.html"class="text-gray-500 dark:text-gray-400 text-sm font-medium leading-normal truncate">High Protein • 600 kcal</a>
+</div>
+</div>
+</div>
+<div class="shrink-0">
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-500 text-[24px]">chevron_right</span>
+</div>
+</div>
+<!-- List Item 3: Vegetarian/Tofu -->
+<div class="group flex items-center gap-4 px-4 py-3 justify-between hover:bg-gray-100 dark:hover:bg-white/5 cursor-pointer transition-colors border-b border-gray-100 dark:border-white/5">
+<div class="flex items-center gap-4 overflow-hidden">
+<div class="text-gray-600 dark:text-white flex items-center justify-center rounded-xl bg-gray-200 dark:bg-card-dark shrink-0 size-14 shadow-sm relative overflow-hidden">
+<span class="material-symbols-outlined text-[24px] z-10">spa</span>
+<div class="absolute inset-0 opacity-10 bg-gradient-to-br from-green-300 to-transparent" data-alt="Abstract tofu pattern"></div>
+</div>
+<div class="flex flex-col justify-center overflow-hidden">
+<p class="text-gray-900 dark:text-white text-base font-semibold leading-normal truncate">Pad Kra Pao Tofu (Vegetarian)</p>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="flex size-2 rounded-full bg-primary shrink-0"></span>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-medium leading-normal truncate">Low Phosphorus • 320 kcal</p>
+</div>
+</div>
+</div>
+<div class="shrink-0">
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-500 text-[24px]">chevron_right</span>
+</div>
+</div>
+<!-- List Item 4: High Sodium Warning -->
+<div class="group flex items-center gap-4 px-4 py-3 justify-between hover:bg-gray-100 dark:hover:bg-white/5 cursor-pointer transition-colors border-b border-gray-100 dark:border-white/5">
+<div class="flex items-center gap-4 overflow-hidden">
+<div class="text-gray-600 dark:text-white flex items-center justify-center rounded-xl bg-gray-200 dark:bg-card-dark shrink-0 size-14 shadow-sm relative overflow-hidden">
+<span class="material-symbols-outlined text-[24px] z-10">bento</span>
+<div class="absolute inset-0 opacity-10 bg-gradient-to-br from-red-500 to-transparent" data-alt="Abstract meal pattern"></div>
+</div>
+<div class="flex flex-col justify-center overflow-hidden">
+<p class="text-gray-900 dark:text-white text-base font-semibold leading-normal truncate">Pad Kra Pao (Pre-packaged)</p>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="flex size-2 rounded-full bg-red-500 shrink-0"></span>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-medium leading-normal truncate">High Sodium • Limit Portion</p>
+</div>
+</div>
+</div>
+<div class="shrink-0">
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-500 text-[24px]">chevron_right</span>
+</div>
+</div>
+<!-- Other Matches Header -->
+<h3 class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-6">Other Matches</h3>
+<!-- List Item 5 -->
+<div class="group flex items-center gap-4 px-4 py-3 justify-between hover:bg-gray-100 dark:hover:bg-white/5 cursor-pointer transition-colors">
+<div class="flex items-center gap-4 overflow-hidden">
+<div class="text-gray-600 dark:text-white flex items-center justify-center rounded-xl bg-gray-200 dark:bg-card-dark shrink-0 size-14 shadow-sm relative overflow-hidden">
+<span class="material-symbols-outlined text-[24px] z-10">rice_bowl</span>
+<div class="absolute inset-0 opacity-10 bg-gradient-to-br from-gray-400 to-transparent" data-alt="Abstract rice pattern"></div>
+</div>
+<div class="flex flex-col justify-center overflow-hidden">
+<p class="text-gray-900 dark:text-white text-base font-semibold leading-normal truncate">Basil Fried Rice</p>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="flex size-2 rounded-full bg-yellow-400 shrink-0"></span>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-medium leading-normal truncate">Moderate Carbs • 550 kcal</p>
+</div>
+</div>
+</div>
+<div class="shrink-0">
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-500 text-[24px]">chevron_right</span>
+</div>
+</div>
+<!-- Bottom CTA -->
+<div class="px-4 mt-8 mb-4">
+<div class="flex flex-col items-center justify-center rounded-2xl bg-gray-100 dark:bg-card-dark p-6 text-center border-2 border-dashed border-gray-300 dark:border-white/10">
+<div class="size-12 rounded-full bg-primary/20 flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-primary text-[24px]">edit_note</span>
+</div>
+<p class="text-gray-900 dark:text-white text-base font-bold mb-1">Can't find what you're looking for?</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm mb-4">You can add your own custom food or recipe.</p>
+<button class="flex items-center justify-center gap-2 w-full rounded-xl bg-primary hover:bg-green-400 text-background-dark font-bold h-12 px-4 transition-colors">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                        Add Custom Food
+                    </button>
+</div>
+</div>
+</div>
+<!-- Keyboard Accessory View Mockup (Bottom Sticky) -->
+<div class="w-full max-w-md bg-gray-100 dark:bg-[#1a2e22] border-t border-gray-200 dark:border-white/5 px-2 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar backdrop-blur-sm">
+<button class="shrink-0 px-4 py-2 rounded-lg bg-white dark:bg-white/10 text-gray-900 dark:text-white text-sm font-medium shadow-sm border border-gray-200 dark:border-transparent whitespace-nowrap">
+                Meals
+            </button>
+<button class="shrink-0 px-4 py-2 rounded-lg bg-primary text-background-dark text-sm font-bold shadow-sm border border-primary whitespace-nowrap">
+                Ingredients
+            </button>
+<button class="shrink-0 px-4 py-2 rounded-lg bg-white dark:bg-white/10 text-gray-900 dark:text-white text-sm font-medium shadow-sm border border-gray-200 dark:border-transparent whitespace-nowrap">
+                Recipes
+            </button>
+<button class="shrink-0 px-4 py-2 rounded-lg bg-white dark:bg-white/10 text-gray-900 dark:text-white text-sm font-medium shadow-sm border border-gray-200 dark:border-transparent whitespace-nowrap">
+                Favorites
+            </button>
+</div>
+</div>
+</body></html>

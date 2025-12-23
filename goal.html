@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nutritional Goals - Eat Well, Kidney Well</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                        "surface-dark": "#1A2E22",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar hide for cleaner mobile look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+		.mobile-fixed {
+  width: 390px;   /* iPhone 12/13/14 typical width */
+  height: 844px;  /* iPhone 12/13/14 typical height */
+  margin: auto;
+  border: 1px solid #ccc; /* optional: show frame */
+  border-radius: 1rem;    /* optional: rounded corners */
+  overflow: auto;
+  position: relative;
+}
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased selection:bg-primary selection:text-black font-display h-screen w-full flex items-center justify-center overflow-hidden">
+<div class="mobile-fixed overflow-y-auto overflow-x-hidden">
+<div class="relative w-full max-w-md mx-auto flex-col overflow-x-hidden pb-24 shadow-2xl">
+<!-- Top App Bar -->
+<div class="sticky top-0 z-10 flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between backdrop-blur-md bg-opacity-95 dark:bg-opacity-95 border-b border-gray-200 dark:border-white/5">
+<button class="flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-white" style="font-size: 24px;">arrow_back</span>
+</button>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-10">Nutritional Goals</h2>
+</div>
+<!-- Headline & Intro -->
+<div class="px-5 pt-6 pb-2">
+<h1 class="text-slate-900 dark:text-white tracking-tight text-[28px] font-bold leading-tight text-left mb-2">Your Daily Targets</h1>
+<p class="text-slate-600 dark:text-gray-300 text-base font-normal leading-relaxed">
+                Based on your stage of CKD and profile, here are your recommended daily limits.
+            </p>
+</div>
+<!-- Doctor Toggle Section -->
+<div class="px-5 mt-6 mb-4">
+<div class="flex items-center gap-4 bg-white dark:bg-surface-dark px-4 py-4 rounded-xl shadow-sm border border-gray-100 dark:border-white/5 justify-between transition-colors hover:border-primary/30">
+<div class="flex-1 pr-4">
+<p class="text-slate-900 dark:text-white text-base font-medium leading-normal mb-1">Goals provided by my doctor</p>
+<p class="text-slate-500 dark:text-gray-400 text-xs">Enable to customize limits manually</p>
+</div>
+<div class="shrink-0">
+<label class="relative flex h-[31px] w-[51px] cursor-pointer items-center rounded-full border-none bg-gray-300 dark:bg-[#326744] p-0.5 has-[:checked]:justify-end has-[:checked]:bg-primary transition-colors duration-200">
+<div class="h-full w-[27px] rounded-full bg-white shadow-sm" style="box-shadow: rgba(0, 0, 0, 0.15) 0px 3px 8px, rgba(0, 0, 0, 0.06) 0px 3px 1px;"></div>
+<input class="invisible absolute" type="checkbox"/>
+</label>
+</div>
+</div>
+</div>
+<!-- Stats Grid -->
+<div class="flex flex-col gap-4 px-5">
+<!-- Sodium Card -->
+<div class="group relative flex w-full flex-col gap-3 rounded-2xl bg-white dark:bg-surface-dark p-5 shadow-sm border border-gray-100 dark:border-white/5 transition-all hover:border-primary/40 active:scale-[0.99]">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-2">
+<div class="flex items-center justify-center size-8 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">
+<span class="material-symbols-outlined" style="font-size: 18px;">grain</span>
+</div>
+<p class="text-slate-700 dark:text-gray-200 text-base font-medium leading-normal">Sodium</p>
+</div>
+<button class="text-primary hover:text-white hover:bg-primary/20 p-1.5 rounded-full transition-colors opacity-100 sm:opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined" style="font-size: 20px;">edit</span>
+</button>
+</div>
+<div class="flex items-baseline gap-1 mt-1">
+<span class="text-slate-400 dark:text-gray-500 text-lg font-medium">&lt;</span>
+<p class="text-slate-900 dark:text-primary tracking-tight text-3xl font-bold leading-tight">2000</p>
+<span class="text-slate-500 dark:text-gray-400 text-sm font-medium ml-1">mg / day</span>
+</div>
+<!-- Visual Bar -->
+<div class="w-full bg-gray-100 dark:bg-black/40 h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-blue-500 h-full rounded-full w-3/4"></div>
+</div>
+</div>
+<!-- Potassium Card -->
+<div class="group relative flex w-full flex-col gap-3 rounded-2xl bg-white dark:bg-surface-dark p-5 shadow-sm border border-gray-100 dark:border-white/5 transition-all hover:border-primary/40 active:scale-[0.99]">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-2">
+<div class="flex items-center justify-center size-8 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400">
+<span class="material-symbols-outlined" style="font-size: 18px;">eco</span>
+</div>
+<p class="text-slate-700 dark:text-gray-200 text-base font-medium leading-normal">Potassium</p>
+</div>
+<button class="text-primary hover:text-white hover:bg-primary/20 p-1.5 rounded-full transition-colors opacity-100 sm:opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined" style="font-size: 20px;">edit</span>
+</button>
+</div>
+<div class="flex items-baseline gap-1 mt-1">
+<span class="text-slate-400 dark:text-gray-500 text-lg font-medium">&lt;</span>
+<p class="text-slate-900 dark:text-primary tracking-tight text-3xl font-bold leading-tight">2500</p>
+<span class="text-slate-500 dark:text-gray-400 text-sm font-medium ml-1">mg / day</span>
+</div>
+<!-- Visual Bar -->
+<div class="w-full bg-gray-100 dark:bg-black/40 h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-purple-500 h-full rounded-full w-4/5"></div>
+</div>
+</div>
+<!-- Protein Card -->
+<div class="group relative flex w-full flex-col gap-3 rounded-2xl bg-white dark:bg-surface-dark p-5 shadow-sm border border-gray-100 dark:border-white/5 transition-all hover:border-primary/40 active:scale-[0.99]">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-2">
+<div class="flex items-center justify-center size-8 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400">
+<span class="material-symbols-outlined" style="font-size: 18px;">egg</span>
+</div>
+<p class="text-slate-700 dark:text-gray-200 text-base font-medium leading-normal">Protein</p>
+</div>
+<button class="text-primary hover:text-white hover:bg-primary/20 p-1.5 rounded-full transition-colors opacity-100 sm:opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined" style="font-size: 20px;">edit</span>
+</button>
+</div>
+<div class="flex items-baseline gap-1 mt-1">
+<p class="text-slate-900 dark:text-primary tracking-tight text-3xl font-bold leading-tight">50</p>
+<span class="text-slate-500 dark:text-gray-400 text-sm font-medium ml-1">g / day</span>
+</div>
+<!-- Visual Bar -->
+<div class="w-full bg-gray-100 dark:bg-black/40 h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-orange-500 h-full rounded-full w-1/2"></div>
+</div>
+</div>
+</div>
+<!-- Warning / Info Box -->
+<div class="px-5 mt-6">
+<div class="flex gap-3 items-start bg-blue-50 dark:bg-blue-900/20 p-4 rounded-xl border border-blue-100 dark:border-blue-900/30">
+<span class="material-symbols-outlined text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" style="font-size: 20px;">info</span>
+<p class="text-sm text-blue-900 dark:text-blue-100 font-normal leading-relaxed">
+                    Always consult your healthcare provider before significantly changing these values, especially for protein intake.
+                </p>
+</div>
+</div>
+<!-- Bottom Action Bar -->
+<div class="left-0 right-0 p-5 bg-gradient-to-t from-background-light via-background-light to-transparent dark:from-background-dark dark:via-background-dark dark:to-transparent z-20 max-w-md mx-auto">
+<a href="tour.html" class="flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-4 transition-transform active:scale-[0.98] shadow-[0_0_20px_rgba(19,236,91,0.3)] hover:shadow-[0_0_25px_rgba(19,236,91,0.4)]">
+<span class="text-black text-lg font-bold tracking-tight">Finish Setup</span>
+<span class="material-symbols-outlined text-black" style="font-size: 24px;">check</span>
+</a>
+</div>
+<!-- Spacer for scroll -->
+<div class="h-24"></div>
+</div>
+</body></html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta http-equiv="refresh" content="5; url=Welcome.html">
+<title>RenalFit - Splash Screen</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+		
+    </script>
+<style>
+        /* Custom spinner animation */
+        @keyframes spin-slow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 3s linear infinite;
+        }
+        
+        /* Subtle pulse for logo */
+        @keyframes pulse-subtle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.85; transform: scale(0.98); }
+        }
+        .animate-pulse-subtle {
+            animation: pulse-subtle 4s ease-in-out infinite;
+        }
+		/* Fixed mobile viewport size */
+.mobile-fixed {
+  width: 390px;   /* iPhone 12/13/14 typical width */
+  height: 844px;  /* iPhone 12/13/14 typical height */
+  margin: auto;
+  border: 1px solid #ccc; /* optional: show frame */
+  border-radius: 1rem;    /* optional: rounded corners */
+  overflow: hidden;
+  position: relative;
+}
+
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-white font-display h-screen w-full overflow-hidden select-none">
+<!-- Splash Screen Container -->
+<div class="mobile-fixed">
+<div class="relative h-full w-full flex flex-col items-center justify-between py-12 px-6 safe-area-inset">
+<!-- Top Spacer (to push content to visual center) -->
+<div class="flex-1"></div>
+<!-- Main Logo Section -->
+<div class="flex flex-col items-center justify-center space-y-8 z-10 animate-pulse-subtle">
+<!-- Logo Icon Container -->
+<div class="relative w-32 h-32 flex items-center justify-center">
+<!-- Decorative Glow Background -->
+<div class="absolute inset-0 bg-primary/20 rounded-full blur-2xl"></div>
+<!-- Logo Icon -->
+<div class="relative bg-background-light dark:bg-background-dark border-2 border-primary/30 rounded-3xl p-6 shadow-2xl shadow-primary/10">
+<svg class="w-16 h-16 text-primary" fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 7c-2.8 0-5 2.2-5 5s2.2 5 5 5c2 0 3-1 3-2.5 0-.8-.7-1.5-1.5-1.5-.5 0-1 .2-1.2.5-.2.2-.4.5-.8.5-1.4 0-2.5-1.1-2.5-2.5s1.1-2.5 2.5-2.5c.4 0 .6.3.8.5.2.3.7.5 1.2.5.8 0 1.5-.7 1.5-1.5 0-1.5-1-3-3-3z"></path>
+<path d="M15 7c2.8 0 5 2.2 5 5s-2.2 5-5 5c-2 0-3-1-3-2.5 0-.8.7-1.5 1.5-1.5.5 0 1 .2 1.2.5.2.2.4.5.8.5 1.4 0 2.5-1.1 2.5-2.5s-1.1-2.5-2.5-2.5c-.4 0-.6.3-.8.5-.2.3-.7.5-1.2.5-.8 0-1.5-.7-1.5-1.5 0-1.5 1-3 3-3z"></path>
+<path class="text-emerald-400" d="M12 3c0 0-2 2.5-2 4.5 0 1.2.8 2 1.5 2.4.2-1.4 1.5-3.4 1.5-3.4s-1 3.5-.5 5c.7-.4 1.5-1.2 1.5-2.4C14 5.5 12 3 12 3z"></path>
+</svg>
+</div>
+</div>
+<!-- Text Content -->
+<div class="text-center space-y-2">
+<h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+                    Renal<span class="text-primary">Fit</span>
+</h1>
+<p class="text-slate-500 dark:text-slate-400 font-light text-sm tracking-wide">
+                    Nutrition for Life
+                </p>
+</div>
+</div>
+<!-- Spacer -->
+<div class="flex-1"></div>
+<!-- Footer Elements -->
+<div class="w-full flex flex-col items-center justify-center space-y-6 pb-4">
+<!-- Loading Indicator -->
+<div class="flex items-center justify-center gap-2">
+<div class="h-1.5 w-1.5 rounded-full bg-primary animate-bounce" style="animation-delay: 0s"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-primary animate-bounce" style="animation-delay: 0.1s"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-primary animate-bounce" style="animation-delay: 0.2s"></div>
+</div>
+<!-- Version Info -->
+<p class="text-xs text-slate-400 dark:text-slate-600 font-mono">
+                v1.0.0
+            </p>
+</div>
+<!-- Abstract Background Pattern (Subtle) -->
+<div class="absolute inset-0 z-0 pointer-events-none opacity-30 dark:opacity-10 overflow-hidden">
+<div class="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl transform translate-x-1/3 -translate-y-1/3"></div>
+<div class="absolute bottom-0 left-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl transform -translate-x-1/3 translate-y-1/3"></div>
+</div>
+</div>
+</div>
+</body></html>

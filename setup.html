@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Health Profile Setup - Eat Well, Kidney Well</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                        "surface-dark": "#1A2C20",
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit browsers */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #326744;
+            border-radius: 3px;
+        }
+        /* Hide scrollbar for clean mobile look but allow scrolling */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+		.mobile-fixed {
+  width: 390px;   /* iPhone 12/13/14 typical width */
+  height: 844px;  /* iPhone 12/13/14 typical height */
+  margin: auto;
+  border: 1px solid #ccc; /* optional: show frame */
+  border-radius: 1rem;    /* optional: rounded corners */
+  overflow: auto;
+  position: relative;
+}
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-white transition-colors duration-200 font-display h-screen w-full flex items-center justify-center overflow-hidden">
+<div class="mobile-fixed overflow-y-auto overflow-x-hidden">
+<div class="relative w-full max-w-md mx-auto flex-col overflow-x-hidden bg-background-light dark:bg-background-dark shadow-2xl">
+<!-- Sticky Header with Back Button and Progress -->
+<div class="sticky top-0 z-50 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm border-b border-gray-200 dark:border-white/10">
+<div class="flex items-center p-4 justify-between">
+<button aria-label="Go back" class="text-gray-900 dark:text-white flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 24px;">arrow_back</span>
+</button>
+<div class="text-sm font-medium text-gray-500 dark:text-gray-400">Step 2 of 4</div>
+<div class="size-10"></div> <!-- Spacer for alignment -->
+</div>
+<!-- Progress Indicator -->
+<div class="w-full px-6 pb-4">
+<div class="flex w-full flex-row items-center justify-between gap-2">
+<div class="h-1.5 flex-1 rounded-full bg-primary"></div>
+<div class="h-1.5 flex-1 rounded-full bg-primary"></div>
+<div class="h-1.5 flex-1 rounded-full bg-gray-300 dark:bg-white/20"></div>
+<div class="h-1.5 flex-1 rounded-full bg-gray-300 dark:bg-white/20"></div>
+</div>
+</div>
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 flex flex-col px-6 pt-4 pb-28">
+<!-- Header Text -->
+<div class="mb-8">
+<h1 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white mb-2">Your Health Profile</h1>
+<p class="text-gray-600 dark:text-gray-400 text-base leading-relaxed">
+                    Select your current kidney health status so we can recommend the right foods.
+                </p>
+</div>
+<!-- CKD Stage Section -->
+<div class="mb-8">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-lg font-bold text-gray-900 dark:text-white">What is your CKD Stage?</h2>
+<button class="text-primary text-sm font-medium flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined" style="font-size: 18px;">info</span>
+                        Help me find it
+                    </button>
+</div>
+<div class="space-y-3" role="radiogroup">
+<!-- Stage 1 -->
+<label class="relative flex items-center p-4 rounded-xl border-2 border-transparent bg-white dark:bg-surface-dark cursor-pointer group hover:border-primary/50 transition-all shadow-sm">
+<input class="peer sr-only" name="ckd_stage" type="radio"/>
+<div class="absolute inset-0 rounded-xl border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary/5 transition-all"></div>
+<div class="flex flex-1 items-center justify-between relative z-10">
+<div>
+<span class="block font-semibold text-gray-900 dark:text-white">Stage 1</span>
+<span class="block text-xs text-gray-500 dark:text-gray-400 mt-0.5">eGFR 90+ (Normal function)</span>
+</div>
+<div class="h-5 w-5 rounded-full border-2 border-gray-400 peer-checked:border-primary peer-checked:bg-primary flex items-center justify-center transition-colors">
+<div class="h-2 w-2 rounded-full bg-background-dark scale-0 peer-checked:scale-100 transition-transform"></div>
+</div>
+</div>
+</label>
+<!-- Stage 2 -->
+<label class="relative flex items-center p-4 rounded-xl border-2 border-transparent bg-white dark:bg-surface-dark cursor-pointer group hover:border-primary/50 transition-all shadow-sm">
+<input class="peer sr-only" name="ckd_stage" type="radio"/>
+<div class="absolute inset-0 rounded-xl border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary/5 transition-all"></div>
+<div class="flex flex-1 items-center justify-between relative z-10">
+<div>
+<span class="block font-semibold text-gray-900 dark:text-white">Stage 2</span>
+<span class="block text-xs text-gray-500 dark:text-gray-400 mt-0.5">eGFR 60-89 (Mild loss)</span>
+</div>
+<div class="h-5 w-5 rounded-full border-2 border-gray-400 peer-checked:border-primary peer-checked:bg-primary flex items-center justify-center transition-colors">
+<div class="h-2 w-2 rounded-full bg-background-dark scale-0 peer-checked:scale-100 transition-transform"></div>
+</div>
+</div>
+</label>
+<!-- Stage 3a -->
+<label class="relative flex items-center p-4 rounded-xl border-2 border-primary bg-primary/10 cursor-pointer group transition-all shadow-sm">
+<input checked="" class="peer sr-only" name="ckd_stage" type="radio"/>
+<div class="absolute inset-0 rounded-xl border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary/5 transition-all"></div>
+<div class="flex flex-1 items-center justify-between relative z-10">
+<div>
+<span class="block font-semibold text-gray-900 dark:text-white">Stage 3a</span>
+<span class="block text-xs text-gray-500 dark:text-gray-400 mt-0.5">eGFR 45-59 (Mild to moderate)</span>
+</div>
+<span class="material-symbols-outlined text-primary" style="font-size: 24px;">check_circle</span>
+</div>
+</label>
+<!-- Stage 3b -->
+<label class="relative flex items-center p-4 rounded-xl border-2 border-transparent bg-white dark:bg-surface-dark cursor-pointer group hover:border-primary/50 transition-all shadow-sm">
+<input class="peer sr-only" name="ckd_stage" type="radio"/>
+<div class="absolute inset-0 rounded-xl border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary/5 transition-all"></div>
+<div class="flex flex-1 items-center justify-between relative z-10">
+<div>
+<span class="block font-semibold text-gray-900 dark:text-white">Stage 3b</span>
+<span class="block text-xs text-gray-500 dark:text-gray-400 mt-0.5">eGFR 30-44 (Moderate to severe)</span>
+</div>
+<div class="h-5 w-5 rounded-full border-2 border-gray-400 peer-checked:border-primary peer-checked:bg-primary flex items-center justify-center transition-colors">
+<div class="h-2 w-2 rounded-full bg-background-dark scale-0 peer-checked:scale-100 transition-transform"></div>
+</div>
+</div>
+</label>
+<!-- Stage 4 -->
+<label class="relative flex items-center p-4 rounded-xl border-2 border-transparent bg-white dark:bg-surface-dark cursor-pointer group hover:border-primary/50 transition-all shadow-sm">
+<input class="peer sr-only" name="ckd_stage" type="radio"/>
+<div class="absolute inset-0 rounded-xl border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary/5 transition-all"></div>
+<div class="flex flex-1 items-center justify-between relative z-10">
+<div>
+<span class="block font-semibold text-gray-900 dark:text-white">Stage 4</span>
+<span class="block text-xs text-gray-500 dark:text-gray-400 mt-0.5">eGFR 15-29 (Severe loss)</span>
+</div>
+<div class="h-5 w-5 rounded-full border-2 border-gray-400 peer-checked:border-primary peer-checked:bg-primary flex items-center justify-center transition-colors">
+<div class="h-2 w-2 rounded-full bg-background-dark scale-0 peer-checked:scale-100 transition-transform"></div>
+</div>
+</div>
+</label>
+<!-- I Don't Know -->
+<label class="relative flex items-center p-4 rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-600 bg-transparent cursor-pointer group hover:border-gray-400 dark:hover:border-gray-500 transition-all">
+<input class="peer sr-only" name="ckd_stage" type="radio"/>
+<div class="absolute inset-0 rounded-xl border-2 border-transparent peer-checked:border-gray-400 dark:peer-checked:border-gray-400 peer-checked:bg-gray-100 dark:peer-checked:bg-white/5 transition-all"></div>
+<div class="flex flex-1 items-center justify-between relative z-10">
+<span class="block font-medium text-gray-700 dark:text-gray-300">I don't know my stage</span>
+<div class="h-5 w-5 rounded-full border-2 border-gray-400 peer-checked:border-gray-300 peer-checked:bg-gray-300 dark:peer-checked:bg-gray-400 flex items-center justify-center transition-colors">
+<div class="h-2 w-2 rounded-full bg-white dark:bg-background-dark scale-0 peer-checked:scale-100 transition-transform"></div>
+</div>
+</div>
+</label>
+</div>
+</div>
+<!-- Other Conditions Section -->
+<div class="mb-4">
+<h2 class="text-lg font-bold text-gray-900 dark:text-white mb-4">Other conditions</h2>
+<p class="text-sm text-gray-500 dark:text-gray-400 mb-4 -mt-2">Select all that apply to you.</p>
+<div class="grid grid-cols-2 gap-3">
+<!-- Diabetes -->
+<label class="cursor-pointer group relative">
+<input class="peer sr-only" type="checkbox"/>
+<div class="flex flex-col items-center justify-center p-4 rounded-xl bg-white dark:bg-surface-dark border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary/5 transition-all h-32 text-center shadow-sm">
+<div class="mb-3 text-primary bg-primary/10 p-2 rounded-full">
+<span class="material-symbols-outlined" style="font-size: 24px;">glucose</span>
+</div>
+<span class="font-medium text-sm text-gray-900 dark:text-white">Diabetes</span>
+</div>
+<div class="absolute top-3 right-3 opacity-0 peer-checked:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-primary filled" style="font-size: 20px;">check_circle</span>
+</div>
+</label>
+<!-- Hypertension -->
+<label class="cursor-pointer group relative">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<div class="flex flex-col items-center justify-center p-4 rounded-xl bg-white dark:bg-surface-dark border-2 border-primary peer-checked:border-primary peer-checked:bg-primary/5 transition-all h-32 text-center shadow-sm">
+<div class="mb-3 text-primary bg-primary/10 p-2 rounded-full">
+<span class="material-symbols-outlined" style="font-size: 24px;">cardiology</span>
+</div>
+<span class="font-medium text-sm text-gray-900 dark:text-white">High Blood Pressure</span>
+</div>
+<div class="absolute top-3 right-3 opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-primary filled" style="font-size: 20px;">check_circle</span>
+</div>
+</label>
+<!-- Cholesterol -->
+<label class="cursor-pointer group relative">
+<input class="peer sr-only" type="checkbox"/>
+<div class="flex flex-col items-center justify-center p-4 rounded-xl bg-white dark:bg-surface-dark border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary/5 transition-all h-32 text-center shadow-sm">
+<div class="mb-3 text-primary bg-primary/10 p-2 rounded-full">
+<span class="material-symbols-outlined" style="font-size: 24px;">blood_pressure</span>
+</div>
+<span class="font-medium text-sm text-gray-900 dark:text-white">High Cholesterol</span>
+</div>
+<div class="absolute top-3 right-3 opacity-0 peer-checked:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-primary filled" style="font-size: 20px;">check_circle</span>
+</div>
+</label>
+<!-- None -->
+<label class="cursor-pointer group relative">
+<input class="peer sr-only" type="checkbox"/>
+<div class="flex flex-col items-center justify-center p-4 rounded-xl bg-white dark:bg-surface-dark border-2 border-transparent peer-checked:border-gray-400 peer-checked:bg-gray-100 dark:peer-checked:bg-white/5 transition-all h-32 text-center shadow-sm">
+<div class="mb-3 text-gray-400 dark:text-gray-500 bg-gray-100 dark:bg-white/5 p-2 rounded-full">
+<span class="material-symbols-outlined" style="font-size: 24px;">block</span>
+</div>
+<span class="font-medium text-sm text-gray-900 dark:text-white">None</span>
+</div>
+<div class="absolute top-3 right-3 opacity-0 peer-checked:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-300 filled" style="font-size: 20px;">check_circle</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+<!-- Sticky Footer -->
+<div class="w-full max-w-md bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-xl border-t border-gray-200 dark:border-white/10 p-4 pb-8 z-50">
+<a href="goal.html" class="w-full h-12 bg-primary hover:bg-[#10d451] active:scale-[0.98] transition-all rounded-full flex items-center justify-center gap-2 text-background-dark font-bold text-lg shadow-lg shadow-primary/20">
+                Next Step
+                <span class="material-symbols-outlined" style="font-size: 20px;">arrow_forward</span>
+</a>
+</div>
+</div>
+</body></html>
